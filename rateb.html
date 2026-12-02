@@ -658,6 +658,7 @@ button.print-all-btn{font-family:inherit;}
 .dn svg{width:100%; height:100%; display:block;}
 .dn .ring-center .v{font-size:29px;} .dn.day .ring-center .v{font-size:23px;}
 .dn-sub{font-size:10.5px; color:var(--ink-dim); font-weight:700; margin-top:5px; text-align:center;}
+.dn-sub b{color:var(--ink); font-size:12.5px; font-weight:800;}
 .allow-card .state-key{margin-top:8px; gap:4px 16px;}
 .state-key span{display:inline-flex; align-items:center; gap:4px;}
 .day-line{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink-dim);}
@@ -1271,7 +1272,7 @@ body{padding-bottom:104px;}
     var value = fmt0(over ? overAmount(a, part) : Math.max(0, part.left));
     var label = over ? 'تجاوز' : (isWeek ? 'باقي الأسبوع' : 'باقي اليوم');
     return '<div class="dn '+kind+'"><div class="'+kind+'-donut" data-state="'+st.key+'">'+svg+'<div class="ring-center"><div class="v num'+(over?' over':'')+'" id="'+kind+'LeftVal">'+value+'</div><div class="t">'+label+'</div></div></div>'+
-      '<div class="dn-sub">'+(st.key==='idle' ? st.text : (isWeek ? 'يتجدد كل أحد' : 'يتجدد كل يوم'))+'</div></div>';
+      '<div class="dn-sub">'+(st.key==='idle' ? st.text : (isWeek ? 'رصيد الأسبوع ' : 'رصيد اليوم ')+'<b class="num">'+fmt0(part.limit)+'</b><br>'+(isWeek ? 'يتجدد كل أحد' : 'يتجدد كل يوم'))+'</div></div>';
   }
   function renderAllowance(){
     var show = state.settings.show, card = $('allowCard');
